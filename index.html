@@ -114,7 +114,7 @@
 </footer>
 
 <script>
-const KEY='e878d2bf930dfd081d43f4a8fe0e1c26',IMG='https://image.tmdb.org/t/p/w300',BIG='https://image.tmdb.org/t/p/original',FALL='https://via.placeholder.com/300x450/111/222?text=?';
+const IMG='https://image.tmdb.org/t/p/w300',BIG='https://image.tmdb.org/t/p/original',FALL='https://via.placeholder.com/300x450/111/222?text=?';
 const GENRES={28:'Actie',12:'Avontuur',16:'Animatie',35:'Komedie',80:'Misdaad',99:'Documentaire',18:'Drama',10751:'Familie',14:'Fantasy',36:'Geschiedenis',27:'Horror',9648:'Mysterie',10749:'Romantiek',878:'Sci-Fi',53:'Thriller',10752:'Oorlog',10759:'Actie & Avontuur',10765:'Sci-Fi & Fantasy'};
 const LABELS={movie:'Films',tv:'Series',anime:'Anime'};
 const SOURCES=[
@@ -168,7 +168,8 @@ function renderPersonalRows(){
   renderSimpleRow('mylist-wrap','r-mylist',getList('list'));
 }
 
-function api(p,q={}){return fetch(`https://api.themoviedb.org/3/${p}?${new URLSearchParams({api_key:KEY,language:'nl-NL',...q})}`) .then(r=>r.json());}
+// TMDB-requests gaan via de Netlify function; de API key staat server-side (env var TMDB_KEY)
+function api(p,q={}){return fetch(`/.netlify/functions/tmdb?${new URLSearchParams({path:p,language:'nl-NL',...q})}`).then(r=>r.json());}
 function skeletonRow(n){return Array.from({length:n||8}).map(()=>`<div class="mc skel"></div>`).join('');}
 window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('solid',scrollY>60));
 document.addEventListener('keydown',e=>{
