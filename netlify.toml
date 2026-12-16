@@ -1,2 +1,27 @@
-[build]
-  functions = "netlify/functions"
+// Proxy voor TMDB: de API key blijft server-side (Netlify env var TMDB_KEY)
+exports.handler = async (event) => {
+  const key = process.env.TMDB_KEY;
+  if (!key) return { statusCode: 500, body: JSON.stringify({ error: 'TMDB_KEY ontbreekt' }) };
+
+  const params = new URLSearchParams(event.queryStringParameters || {});
+  const path = params.get('path') || '';
+  params.delete('path');
+
+  // Alleen veilige TMDB-paden toestaan
+  if (!/^[a-z0-9_\/-]+$/i.test(path) || path.includes('..')) {
+    return { statusCode: 400, body: JSON.stringify({ error: 'Ongeldig pad' }) };
+  }
+
+  params.set('api_key', key);
+  try {
+    const r = await fetch(`https://api.themoviedb.org/3/${path}?${params}`);
+    const body = await r.text();
+    return {
+      statusCode: r.status,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' },
+      body
+    };
+  } catch (e) {
+    return { statusCode: 502, body: JSON.stringify({ error: 'TMDB onbereikbaar' }) };
+  }
+};
