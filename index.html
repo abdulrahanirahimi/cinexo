@@ -83,7 +83,7 @@
     <button class="pvb" onclick="nextSource()">Volgende bron</button>
     <button class="pvb" onclick="pvFS()">&#x26F6; Fullscreen</button>
   </div>
-  <iframe id="pv-fr" allowfullscreen allow="fullscreen;autoplay;encrypted-media"></iframe>
+  <iframe id="pv-fr" allowfullscreen allow="autoplay; fullscreen; picture-in-picture; encrypted-media"></iframe>
   <div id="epbar">
     <label>Seizoen</label><input id="ep-s" type="number" value="1" min="1">
     <label>Aflevering</label><input id="ep-e" type="number" value="1" min="1">
@@ -121,6 +121,7 @@ const SOURCES=[
   {name:'Bron 1',movie:id=>`https://www.2embed.cc/embed/${id}`,tv:(id,s,e)=>`https://www.2embed.cc/embedtv/${id}&s=${s}&e=${e}`},
   {name:'Bron 2',movie:id=>`https://vidsrc.to/embed/movie/${id}`,tv:(id,s,e)=>`https://vidsrc.to/embed/tv/${id}/${s}/${e}`},
   {name:'Bron 3',movie:id=>`https://multiembed.mov/?video_id=${id}&tmdb=1`,tv:(id,s,e)=>`https://multiembed.mov/?video_id=${id}&tmdb=1&s=${s}&e=${e}`},
+  {name:'Bron 4',movie:id=>`https://bingeapi.st/embed/movie/${id}`,tv:(id,s,e)=>`https://bingeapi.st/embed/tv/${id}/${s}/${e}`},
 ];
 let mode='movie',heroItem=null,heroType='movie',stm=null;
 let deviceId=localStorage.getItem('cinexo_device_id')||generateDeviceId();
